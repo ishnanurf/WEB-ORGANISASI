@@ -1,0 +1,196 @@
+body {
+    font-family: 'Times New Roman', Times, serif;
+    transition: background 0.6s ease;
+}
+
+/* warna tiap section */
+.bg-1 {
+    background: linear-gradient(to bottom, #2c090049, #2c090049);
+}
+
+.bg-2 {
+    background: linear-gradient(to bottom, #2c090049, #2c090028);
+}
+
+.bg-3 {
+    background: linear-gradient(to bottom, #2c090028, #2c090018);
+}
+
+.bg-4 {
+    background: linear-gradient(to bottom, #2c090018, #2c090028);
+}
+
+/* warna maroon */
+.bg-maroon {
+    background: #4b020a;
+}
+
+/* hero */
+.hero {
+    background: linear-gradient(#3a0007, #9e2739), url('img/sekolah.jpg');
+    background-size: cover;
+    color: white;
+    padding: 120px 0;
+}
+
+/* card */
+.card {
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* galeri */
+img {
+    border-radius: 10px;
+}
+
+/* ===== FLIP CARD ===== */
+.flip-card {
+    background: transparent;
+    width: 100%;
+    height: 250px;
+    perspective: 1000px; /* efek 3d */
+}
+
+.flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+/* efek hover */
+.flip-card:hover .flip-inner {
+    transform: rotateY(180deg);
+}
+
+/* depan & belakang */
+.flip-front, .flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    backface-visibility: hidden;
+}
+
+/* depan (gambar) */
+.flip-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* belakang (isi) */
+.flip-back {
+    background: #410008;
+    color: white;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    text-align: center;
+}
+
+.flip-card:hover {
+    transform: scale(1.05);
+}
+
+/* gambar guru 1:1 */
+#guru img{
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* animasi ngambang */
+@keyframes floating {
+    0% { transform: translateY(0px);}
+    50% { transform: translateY(-10px);}
+    100% { transform: translateY(0px);}
+}
+
+/* hover efek */
+#guru .card:hover{
+    animation: floating 1.5s ease-in-out infinite;
+}
+
+.nav-link{
+    transition: 0.3s;
+}
+
+.nav-link:hover{
+    color: #ffd166 !important;
+}
+
+.nav-link.active{
+    color: #ffd166 !important;
+    font-weight: bold;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+.navbar{
+    transition: all 0.4s ease;
+}
+
+/* INI YANG PENTING BANGET */
+.navbar.scrolled{
+    background-color: #200000f1 !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+
+/* link */
+.nav-link{
+    transition: 0.3s;
+}
+
+.nav-link:hover{
+    color: #ffd166 !important;
+}
+
+.nav-link.active{
+    color: #ffd166 !important;
+    font-weight: bold;
+}
+
+/* sembunyiin dulu */
+.fasilitas-img{
+    width: 100%;
+    object-fit: cover;
+    max-height: 0;
+    opacity: 0;
+    border-radius: 10px;
+    margin-top: 10px;
+    transition: all 0.5s ease;
+}
+
+/* saat aktif */
+.fasilitas-card.active .fasilitas-img{
+    max-height: 150px;
+    opacity: 1;
+}
+
+.fasilitas-card{
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* efek hover */
+.fasilitas-card:hover{
+    background: #98ffea; /* mint */
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    color: #065f46;
+    font-weight: bold;
+}
